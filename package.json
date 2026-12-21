@@ -1,0 +1,12 @@
+{
+  "name": "saudi-smart-irrigation",
+  "version": "1.0.0",
+  "description": "Bayesian irrigation agent simulator and offline demo (CS3081)",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/simulation.test.cjs",
+    "experiments": "node scripts/run-experiments.cjs",
+    "build-demo": "python3 scripts/bundle-demo.py"
+  },
+  "engines": { "node": ">=18" }
+}

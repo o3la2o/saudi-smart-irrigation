@@ -160,7 +160,7 @@
     state.controller = $('controller').value;
     state.index = 0;
     try {
-      if (!window.IrrigationSim || typeof window.IrrigationSim.simulate !== 'function') throw new Error('Keep sim-core.js beside this presentation so the offline simulation can load.');
+      if (!window.IrrigationSim || typeof window.IrrigationSim.simulate !== 'function') throw new Error('Keep src/sim-core.js available to this presentation (or use demo/Saudi_Irrigation_Live.html) so the offline simulation can load.');
       state.result = window.IrrigationSim.simulate({ scenario: state.scenario, seed: state.seed, days: 30, config: {} });
       if (!state.result.traces || !trace().length) throw new Error('The simulation did not return a trace.');
       $('simulation-error').hidden = true;
