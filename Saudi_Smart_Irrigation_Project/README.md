@@ -66,5 +66,3 @@ The experiment command regenerates `results/summary.json`, `results/runs.csv`, `
 - `presentation-build/bundle-demo.py`: builds the self-contained `output/Saudi_Irrigation_Live.html` from the browser-presentation sources.
 
 Only numeric daily allowance and physical water/pump limits are enforced. The software has no water-quality approval checker, well-licence validator or legal compliance certification. The updated water-efficiency regulation published in August 2026 takes effect **21 March 2027**, according to Article 15; it is forthcoming on the presentation date.
-
-These materials, including code and visuals, are AI-assisted learning drafts. The supplied course guide permits AI assistance for learning and caps AI-generated submitted content at **25%**. Changing wording alone does not establish compliance: the team must contribute its own work, understand the methods and follow the instructor's interpretation. The course's final presentation is 12–15 minutes; this shorter demonstration is for the requested quick presentation.
