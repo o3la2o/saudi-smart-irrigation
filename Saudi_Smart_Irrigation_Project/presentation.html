@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Saudi Smart Irrigation · Live presentation</title>
+  <link rel="stylesheet" href="presentation.css">
+  <script src="sim-core.js" defer></script>
+  <script src="presentation.js" defer></script>
+</head>
+<body>
+  <svg class="svg-definitions" aria-hidden="true"><defs>
+    <symbol id="palm" viewBox="0 0 100 120">
+      <path class="palm-trunk" d="M46 111 L53 47 L60 47 L56 111 Z" fill="currentColor"/>
+      <g class="palm-fronds" fill="currentColor">
+        <path d="M55 49 C28 44 8 50 4 67 C25 58 42 57 55 49Z"/>
+        <path d="M55 48 C23 32 9 31 0 43 C22 43 41 48 55 48Z"/>
+        <path d="M55 46 C34 17 21 13 12 22 C31 28 44 40 55 46Z"/>
+        <path d="M55 45 C53 17 61 3 72 1 C66 18 60 34 55 45Z"/>
+        <path d="M56 48 C76 20 91 22 99 31 C80 34 68 41 56 48Z"/>
+        <path d="M56 48 C83 39 97 45 100 57 C82 51 69 51 56 48Z"/>
+        <path d="M55 49 C75 49 87 61 86 77 C74 64 64 55 55 49Z"/>
+      </g>
+      <circle cx="51" cy="50" r="4" fill="#c49c50"/><circle cx="60" cy="53" r="4" fill="#c49c50"/>
+    </symbol>
+  </defs></svg>
+
+  <header class="topbar">
+    <a class="wordmark" href="#1" aria-label="Return to first slide"><span class="brand-symbol">S</span> SAUDI SMART IRRIGATION</a>
+    <span class="course-tag">CS3081 <span>·</span> Intelligent agents</span>
+    <div class="header-actions"><button id="demo-shortcut" class="text-button" type="button">Live demo <span aria-hidden="true">↗</span></button><button id="fullscreen" class="outline-button" type="button">Full screen</button></div>
+  </header>
+
+  <main id="deck" aria-label="Project presentation">
+    <section class="slide title-slide active" data-title="The idea" aria-labelledby="title-1">
+      <div class="hero-copy">
+        <div class="eyebrow reveal">AL-AHSA, SAUDI ARABIA <span class="small-rule"></span> الري الذكي</div>
+        <h1 id="title-1" class="reveal">Every drop.<br><em>A smarter decision.</em></h1>
+        <p class="hero-subtitle reveal">An intelligent irrigation agent for date-palm farms—<br class="wide-only">even when sensors give the wrong answer.</p>
+        <div class="hero-meta reveal"><span class="live-dot"></span> Working simulation <span class="meta-divider"></span> Bayesian reasoning + constrained search</div>
+        <button type="button" class="primary-button hero-start reveal" data-next>Explore the project <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="hero-visual reveal" aria-label="Illustration of a date palm with uncertain sensor information">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-ground"></div>
+        <svg class="hero-palm" viewBox="0 0 100 120" aria-hidden="true"><use href="#palm"/></svg>
+        <div class="floating-label label-top"><span class="label-dot"></span> Sensor reading <strong>Wet?</strong></div>
+        <div class="floating-label label-bottom"><span class="water-drop">◉</span><div>Agent decision<strong>Check the evidence.</strong></div></div>
+        <span class="visual-caption">A Saudi case study. A simulated farm.</span>
+      </div>
+      <div class="slide-corner">05 OCTOBER 2026 <span>·</span> SOFTWARE PROTOTYPE</div>
+    </section>
+
+    <section class="slide" data-title="A Saudi setting" aria-labelledby="title-2" hidden>
+      <div class="slide-heading reveal"><span class="eyebrow">01 / THE SETTING</span><h2 id="title-2">Built around an <em>Al-Ahsa farm.</em></h2><p>A local irrigation problem, with a clear and manageable model.</p></div>
+      <div class="setting-layout">
+        <div class="setting-story reveal"><span class="chapter-number">04</span><h3>Date-palm zones.<br>One shared water supply.</h3><p>Drip irrigation delivers water close to the roots. Our agent decides which zones receive it, and how much.</p><div class="source-inline">Saudi smart-irrigation demonstrations already use sensors and digital controllers.<br><a href="https://www.fao.org/neareast/news/stories/details/from-scarcity-to-sustainability--a-leap-toward-efficient-irrigation-in-saudi-arabia/en" target="_blank" rel="noopener">FAO &amp; Saudi Irrigation Organization ↗</a></div></div>
+        <div class="setting-model reveal">
+          <div class="network-line"><span class="model-icon">≈</span><div><strong>Irrigation network</strong><span>Scheduled supply (assumed)</span></div><span class="flow-arrow">→</span><div><strong>Tank + pump</strong><span>Finite capacity</span></div></div>
+          <div class="model-connector"></div>
+          <div class="model-plots"><div><svg aria-hidden="true"><use href="#palm"/></svg><span>Zone 1</span></div><div><svg aria-hidden="true"><use href="#palm"/></svg><span>Zone 2</span></div><div><svg aria-hidden="true"><use href="#palm"/></svg><span>Zone 3</span></div><div><svg aria-hidden="true"><use href="#palm"/></svg><span>Zone 4</span></div></div>
+          <div class="model-specs"><span><strong>30 days</strong> per experiment</span><span><strong>6 hours</strong> per decision</span><span><strong>3 choices</strong> per zone</span></div>
+          <p class="assumption-label">Illustrative farm and synthetic parameters. No real farm measurements.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide failure-slide" data-title="The challenge" aria-labelledby="title-3" hidden>
+      <div class="slide-heading reveal"><span class="eyebrow">02 / THE ADVERSARIAL CONDITION</span><h2 id="title-3">The sensor says wet.<br><em>What if it is wrong?</em></h2></div>
+      <div class="failure-layout">
+        <div class="fault-display reveal"><div class="sensor-top"><span class="eyebrow">MOISTURE SENSOR</span><span class="fault-chip">Stuck reading</span></div><div class="fault-number">86<span>%</span></div><div class="fault-line"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>The same reading, again and again.</p><div class="dry-soil"><svg aria-hidden="true"><use href="#palm"/></svg><span>Meanwhile, the soil keeps drying.</span></div></div>
+        <div class="failure-copy reveal"><h3>Trust the evidence<br>across time.</h3><p>Weather, previous watering and new readings help the agent estimate what is happening below the surface.</p><div class="question-callout">Can reasoning under uncertainty reduce plant stress while respecting the <strong>same water limits?</strong></div><p class="quiet-note">Deliberately false readings create the adversarial test. Missing data creates uncertainty. The 86% fault is a synthetic test condition.</p></div>
+      </div>
+    </section>
+
+    <section class="slide reasoning-slide" data-title="The intelligence" aria-labelledby="title-4" hidden>
+      <div class="slide-heading reveal"><span class="eyebrow">03 / CLASSICAL AI</span><h2 id="title-4">Observe. <em>Reason.</em> Irrigate.</h2><p>Two AI methods turn uncertain readings into a feasible decision.</p></div>
+      <div class="reasoning-flow">
+        <article class="reason-card reveal"><div class="reason-step">01</div><span class="reason-label">EVIDENCE</span><h3>Observe the farm</h3><div class="evidence-pills"><span>Sensor readings</span><span>Weather</span><span>Watering history</span><span>Available water</span></div><p>True moisture and injected fault labels stay hidden from the controller.</p></article>
+        <article class="reason-card belief-card reveal"><div class="reason-step">02</div><span class="reason-label">BAYESIAN REASONING</span><h3>Update the belief</h3><div class="belief-bars" aria-label="Illustration of a probability distribution over moisture levels"><i style="--bar:12%"></i><i style="--bar:20%"></i><i style="--bar:40%"></i><i style="--bar:68%"></i><i style="--bar:92%"></i><i style="--bar:78%"></i><i style="--bar:55%"></i><i style="--bar:31%"></i><i style="--bar:20%"></i><i style="--bar:12%"></i><i style="--bar:7%"></i></div><div class="belief-labels"><span>Drier</span><span>Wetter</span></div><p>Estimate soil moisture and the probability that a sensor is faulty.</p></article>
+        <article class="reason-card search-card reveal"><div class="reason-step">03</div><span class="reason-label">CONSTRAINED SEARCH</span><h3>Choose a plan</h3><div class="search-number">3<sup>4</sup><span>=</span>81</div><p>Reject plans beyond tank, pump or allowance limits. Balance expected stress and water use.</p><span class="mini-chip">0 / small / large dose per zone</span></article>
+      </div>
+      <div class="reasoning-bottom reveal"><span>INPUT</span><div></div><span>BELIEF OVER POSSIBLE STATES</span><div></div><span>EXPLAINABLE ACTION</span></div>
+    </section>
+
+    <section class="slide simulation-slide" data-title="Live farm simulation" aria-labelledby="title-5" hidden>
+      <div class="sim-heading"><div><span class="eyebrow">04 / WORKING PROTOTYPE</span><h2 id="title-5">See the agent <em>decide.</em></h2></div><div class="sim-badge"><span class="live-dot"></span><span id="simulation-state">Paused</span><span class="badge-divider"></span><span id="time-label">Day 1 · 00:00</span></div></div>
+      <div class="sim-controls" aria-label="Simulation configuration">
+        <label>Scenario<select id="scenario"><option value="normal">Normal sensors</option><option value="missing">Missing readings</option><option value="stuck" selected>False wet reading</option><option value="shortage">Water shortage</option><option value="combined">Fault + shortage</option></select></label>
+        <label>Controller<select id="controller"><option value="fixed">Fixed schedule</option><option value="sensor">Trust the sensor</option><option value="bayes" selected>Bayesian agent</option></select></label>
+        <label class="seed-control">Seed<input id="seed" type="number" value="7" min="1" max="99999" step="1" inputmode="numeric"></label>
+        <div class="playback-controls"><button type="button" id="play" class="primary-button">▶ Play</button><button type="button" id="step" class="outline-button">Step</button><button type="button" id="reset" class="text-button">Reset</button></div>
+        <label class="speed-control">Speed<select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+      </div>
+      <div id="simulation-error" class="error-message" role="alert" hidden></div>
+      <div class="sim-workspace is-paused" id="sim-workspace">
+        <div class="farm-panel">
+          <div class="farm-topline"><span>AL-AHSA <span class="tiny-divider">/</span> FOUR-ZONE FARM</span><span><span id="weather-value">—</span> °C <span class="tiny-divider">/</span> Drip irrigation</span></div>
+          <div class="farm-inner">
+            <div class="tank-column"><span class="tank-title">Water tank</span><div class="tank-shape"><div class="tank-liquid" id="tank-liquid"><div class="water-surface"></div></div><div class="tank-measure"><strong id="tank-level">—</strong><span>litres left</span></div><div class="tank-ticks"><i></i><i></i><i></i></div></div><div class="pump"><span id="pump-light"></span>Pump</div><span id="refill-label" class="refill-label">Scheduled supply</span></div>
+            <div class="farm-zones" id="farm-zones"></div>
+          </div>
+          <div class="farm-legend"><span><i class="legend-dot soil-good"></i>Above stress threshold</span><span><i class="legend-dot soil-dry"></i>Below stress threshold</span><span><i class="legend-dot water-blue"></i>Water delivered</span></div>
+        </div>
+        <aside class="decision-panel"><div class="decision-top"><span class="eyebrow">THIS DECISION</span><strong id="action-total">— L</strong><span id="action-description">delivered this interval</span></div><p id="explanation">Preparing the simulation…</p><div class="decision-divider"></div><div class="small-stat"><span>Plans allowed</span><strong id="feasible-plans">— / 81</strong></div><div class="small-stat"><span>Daily allowance left</span><strong id="allowance-left">— L</strong></div><div class="small-stat"><span>Water used so far</span><strong id="water-total">— L</strong></div><div class="small-stat"><span>Stress so far</span><strong id="stress-total">— zone·h</strong></div><div class="mini-chart-heading"><span>ZONE 2 · MOISTURE HISTORY</span><span><i class="line-key actual-key"></i>True <i class="line-key estimate-key"></i>Estimate</span></div><svg id="trace-chart" viewBox="0 0 240 72" role="img" aria-label="Zone 2 actual moisture and estimated moisture across elapsed intervals"></svg></aside>
+      </div>
+      <div class="timeline-row"><span id="timeline-caption">Interval 1 / 120</span><input type="range" id="timeline" min="0" max="119" value="0" step="1" aria-label="Simulation interval"><span>30 days</span><button type="button" id="jump-fault" class="text-button">Jump to challenge →</button></div>
+      <p class="sim-footnote">Synthetic assumptions · All moisture values are at interval start; end moisture is shown below each zone. <strong>True moisture is visible only to the viewer.</strong></p>
+    </section>
+
+    <section class="slide results-slide" data-title="Compare controllers" aria-labelledby="title-6" hidden>
+      <div class="slide-heading reveal"><span class="eyebrow">05 / FAIR COMPARISON</span><h2 id="title-6">Same weather. Same limits.<br><em>Different decisions.</em></h2></div>
+      <div class="comparison-context reveal"><span id="comparison-scenario">False wet reading</span><span id="comparison-seed">Seed 7</span><span>30 simulated days</span><button type="button" id="edit-experiment" class="text-button">Change experiment ↗</button></div>
+      <div class="result-table-wrapper reveal"><table class="result-table"><thead><tr><th scope="col">Controller</th><th scope="col">Water delivered <small>litres · read alongside stress</small></th><th scope="col">Plant water stress <small>zone-hours below threshold · lower is better</small></th><th scope="col">Executed limit<br>violations</th></tr></thead><tbody id="results-body"></tbody></table></div>
+      <div class="result-takeaway reveal"><div><span class="eyebrow">WHAT THIS RUN SHOWS</span><p id="result-interpretation">Results will be calculated from the simulation.</p></div><button class="outline-button" type="button" id="download-data">Download run data ↓</button></div>
+      <p class="results-note reveal">These are computed results for one synthetic run, not field evidence. Identical disturbance sequences and shared physical limits make the comparison fair. Zero violations reflect enforced limits, not a unique advantage.</p>
+    </section>
+
+    <section class="slide rules-slide" data-title="Saudi requirements" aria-labelledby="title-7" hidden>
+      <div class="slide-heading reveal"><span class="eyebrow">06 / SAUDI CONTEXT</span><h2 id="title-7">Local requirements.<br><em>Clear model boundaries.</em></h2></div>
+      <div class="rules-grid">
+        <article class="rule-block reveal"><span class="rule-number">01</span><h3>Water allocation</h3><p>Configure the supply schedule and allowance for a network-supplied farm.</p><div class="rule-boundary">Our demonstration allowance is a simulation assumption, not a Saudi legal quota.</div></article>
+        <article class="rule-block reveal"><span class="rule-number">02</span><h3>Water suitability</h3><p>Reclaimed water must meet the standards for its intended use.</p><div class="rule-boundary">We assume external approval. Soil-moisture sensors cannot verify water quality.</div><a href="https://www.mewa.gov.sa/ar/InformationCenter/DocsCenter/RulesLibrary/Documents/StandardsForTreatedWastewater.pdf" target="_blank" rel="noopener">MEWA standards ↗</a></article>
+        <article class="rule-block reveal"><span class="rule-number">03</span><h3>Efficient irrigation</h3><p>The updated regulation addresses efficient equipment and crop water allocations.</p><div class="rule-boundary"><strong>Forthcoming:</strong> published 14 August 2026; effective <strong>21 March 2027</strong>.</div><a href="https://www.uqn.gov.sa/decisions-and-regulations/4001591" target="_blank" rel="noopener">Umm Al-Qura · Articles 5 &amp; 15 ↗</a></article>
+      </div><p class="quiet-note reveal">The case study uses irrigation-network water. Well-licensing conditions belong to a separate well-supplied scenario.</p>
+    </section>
+
+    <section class="slide closing-slide" data-title="What we have built" aria-labelledby="title-8" hidden>
+      <div class="closing-main reveal"><span class="eyebrow">07 / THE TAKEAWAY</span><h2 id="title-8">Better decisions start<br>with <em>honest uncertainty.</em></h2><p>Water is limited. Sensors can fail.<br>The agent must reason—and explain.</p><button type="button" class="primary-button" id="closing-demo">Return to live farm →</button></div>
+      <div class="closing-status reveal"><div class="status-group"><span class="status-heading"><i class="status-dot"></i>WORKING NOW</span><ul><li>Four-zone water-balance simulation</li><li>Three controllers + five scenarios</li><li>Bayesian estimation and 81-plan search</li><li>Replayable results and decision explanations</li></ul></div><div class="status-group next-status"><span class="status-heading">NEXT FOR THE COURSE</span><ul><li>Check assumptions against farm data</li><li>Interpret repeated experiments</li><li>Complete the report, poster and portfolio</li></ul></div><p>Software prototype. No live valves, crop-yield predictions or field water-saving claim.</p></div>
+    </section>
+
+    <section class="slide sources-slide" data-title="Sources & assumptions" aria-labelledby="title-9" hidden>
+      <div class="slide-heading reveal"><span class="eyebrow">REFERENCE / BACKUP</span><h2 id="title-9">Evidence and <em>assumptions.</em></h2></div>
+      <div class="source-layout"><div class="sources-list reveal"><a href="https://www.fao.org/neareast/news/stories/details/from-scarcity-to-sustainability--a-leap-toward-efficient-irrigation-in-saudi-arabia/en" target="_blank" rel="noopener"><span>01</span><div><strong>FAO &amp; Saudi Irrigation Organization</strong><p>Saudi smart-irrigation demonstrations, sensors and digital controllers.</p></div><span>↗</span></a><a href="https://www.mewa.gov.sa/ar/InformationCenter/DocsCenter/RulesLibrary/Documents/StandardsForTreatedWastewater.pdf" target="_blank" rel="noopener"><span>02</span><div><strong>MEWA treated-water standards</strong><p>Water quality and eligibility for the intended application.</p></div><span>↗</span></a><a href="https://www.uqn.gov.sa/decisions-and-regulations/4001591" target="_blank" rel="noopener"><span>03</span><div><strong>Umm Al-Qura · updated regulation</strong><p>Articles 5 and 15. Effective 21 March 2027.</p></div><span>↗</span></a><div class="local-source"><span>04</span><div><strong>CS3081 AI Project Guidelines</strong><p>Course theme: intelligent agents under adversarial conditions.</p></div></div></div><div class="assumptions-box reveal"><span class="eyebrow">THIS DEMONSTRATION</span><h3>All numerical settings<br>are synthetic.</h3><dl id="assumptions-list"><dt>Model</dt><dd>4 zones · 30 days · 6-hour decisions</dd><dt>Soil</dt><dd>Relative moisture · 0 to 100%</dd><dt>Demonstration</dt><dd>Paired weather, noise and faults</dd></dl><p>AI-assisted learning materials. Adapt and explain the work in your own words under the course's 25% AI-content limit.</p></div></div>
+    </section>
+  </main>
+
+  <footer class="deck-footer"><div class="footer-left"><span id="slide-number">01</span><span class="footer-divider">/</span><span id="slide-total">09</span><span id="slide-title">The idea</span></div><nav id="slide-dots" aria-label="Choose a slide"></nav><div class="footer-right"><span class="keyboard-hint">← → navigate</span><button id="previous" class="nav-button" type="button" aria-label="Previous slide">←</button><button id="next" class="nav-button" type="button" aria-label="Next slide">→</button></div></footer>
+  <div class="deck-progress" aria-hidden="true"><div id="deck-progress-fill"></div></div>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><div class="noscript">Enable JavaScript to navigate the presentation and run the irrigation simulation.</div></noscript>
+</body>
+</html>
