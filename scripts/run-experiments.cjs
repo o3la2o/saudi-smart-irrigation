@@ -1,8 +1,8 @@
 const fs=require('node:fs');
 const path=require('node:path');
-const sim=require('./sim-core.js');
+const sim=require('../src/sim-core.js');
 const result=sim.evaluate({seeds:20,days:30});
-const out=path.join(__dirname,'results');
+const out=path.join(__dirname,'..','results');
 fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(result,null,2)+'\n');
 const columns=['scenario','seed','controller','waterLitres','stressZoneHours','deficit','violations','infeasibleRequests','meanError'];
