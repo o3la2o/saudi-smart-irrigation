@@ -2,7 +2,6 @@
 
 **CS3081 | Presentation: 5 October 2026 | Status: working synthetic simulator, interactive demonstration and measured experiments.**
 
-AI-assisted learning material: the team must understand, adapt and contribute its own work under the course guideline's 25% limit on AI-generated submitted content. The software and presentation do not complete the remaining course deliverables.
 
 ## 1. Research question and setting
 

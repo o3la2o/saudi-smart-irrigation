@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const sim = require('../sim-core.js');
+const sim = require('../src/sim-core.js');
 
 test('seeded episodes are deterministic and controllers receive paired weather', () => {
   const a = sim.simulate({scenario:'combined',seed:3,days:5});
@@ -111,7 +111,7 @@ test('refill, drainage, dry-soil demand and daily budgets reconcile across inter
 test('browser global exposes the same deterministic engine without external packages', () => {
   const vm=require('node:vm'),fs=require('node:fs');
   const context={};
-  vm.runInNewContext(fs.readFileSync(require.resolve('../sim-core.js'),'utf8'),context);
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/sim-core.js'),'utf8'),context);
   assert.equal(typeof context.IrrigationSim.simulate,'function');
   assert.equal(JSON.stringify(context.IrrigationSim.simulate({days:2,seed:1})),JSON.stringify(sim.simulate({days:2,seed:1})));
 });
